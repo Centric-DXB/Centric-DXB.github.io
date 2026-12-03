@@ -176,8 +176,18 @@ $(".tab").click(function() {
 
 
 
+var $pg = $('.pagination');
+var $slikEl = $('.slick-carousel');
+
+// Bind before the single .slick() call so the counter catches `init`;
+// initialising this element a second time throws inside slick's initADA.
+$slikEl.on('init reInit afterChange', function (event, slick, currentSlide, nextSlide) {
+    var i = (currentSlide ? currentSlide : 0) + 1;
+    $pg.text(i + ' / ' + slick.slideCount);
+});
+
 // DESKTOP CAROUSEL
-$('.slick-carousel').slick({
+$slikEl.slick({
     slidesToShow: 4,
     slidesToScroll: 1,
     speed: 400,
@@ -744,72 +754,6 @@ $(".services--items a").click(function (e) {
     //console.log("#"+img_id);
     $(".services--items li a").removeClass("active-text");
     $(this).addClass("active-text");
-});
-
-
-var $pg = $('.pagination');
-var $slikEl = $('.slick-carousel');
-
-$slikEl.on('init reInit afterChange', function (event, slick, currentSlide, nextSlide) {
-    var i = (currentSlide ? currentSlide : 0) + 1;
-    $pg.text(i + ' / ' + slick.slideCount);
-});
-
-// SERVICES PAGE LIST CAROUSEL
-$slikEl.slick({
-    slidesToShow: 4,
-    slidesToScroll: 1,
-    speed: 400,
-    autoplay: true,
-    autoplaySpeed: 2000,
-    responsive: [
-        {
-            breakpoint: 1400,
-            settings: {
-                slidesToShow: 3,
-                slidesToScroll: 1,
-                //infinite: true,
-                //dots: true
-            }
-        },
-        {
-            breakpoint: 1200,
-            settings: {
-                slidesToShow: 3,
-                slidesToScroll: 1,
-                //infinite: true,
-                //dots: true
-            }
-        },
-        {
-            breakpoint: 992,
-            settings: {
-                slidesToShow: 2,
-                slidesToScroll: 1,
-                //infinite: true,
-                //dots: true
-            }
-        },
-        {
-            breakpoint: 768,
-            settings: {
-                slidesToShow: 2,
-                slidesToScroll: 1,
-                //infinite: true,
-                //dots: true
-            }
-        },
-        {
-            breakpoint: 550,
-            settings: {
-                slidesToShow: 1,
-                slidesToScroll: 1,
-                dots: true,
-                arrows: false
-            }
-        },
-
-    ]
 });
 
 
